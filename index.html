@@ -729,7 +729,40 @@
         font-size: 0.96rem;
         color: #f6e7c8;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
-        max-width: 32ch;
+        max-width: 34ch;
+      }
+
+      .lang-switch {
+        display: inline-grid;
+        grid-template-columns: repeat(3, minmax(66px, auto));
+        gap: 4px;
+        padding: 3px;
+        border-radius: 11px;
+        background: rgba(16, 10, 14, 0.78);
+        border: 1px solid var(--border-subtle);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .lang-btn {
+        min-height: 32px;
+        padding: 0 11px;
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+      }
+
+      .lang-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .lang-btn.active {
+        background: rgba(240, 192, 90, 0.24);
+        color: var(--accent-gold);
+        box-shadow: inset 0 0 0 1px rgba(240, 192, 90, 0.45);
       }
 
       /* Menu Stack (4 clean Marathi controls) */
@@ -2070,6 +2103,7 @@
               <polygon points="230,93 238,100 230,107 222,100" fill="#ff9838" stroke="#ffe59a" stroke-width="1.2" />
               <line x1="272" y1="100" x2="368" y2="100" stroke="#f2c45a" stroke-width="2" stroke-linecap="round" opacity="0.8" />
               <text
+                id="splashTitleText"
                 x="230"
                 y="74"
                 text-anchor="middle"
@@ -2084,7 +2118,7 @@
             </g>
           </svg>
 
-          <p class="splash-subtitle">
+          <p class="splash-subtitle" id="splashSubtitle">
             महाराष्ट्राचा अस्सल पारंपारिक बुद्धिमत्तेचा खेळ
           </p>
         </div>
@@ -2094,9 +2128,9 @@
             <div class="splash-progress-fill" id="splashProgressFill"></div>
           </div>
           <div class="splash-loading-text">
-            <span>खेळ सुरू होत आहे...</span>
+            <span id="splashLoadingLabel">खेळ सुरू होत आहे...</span>
           </div>
-          <div class="splash-skip-hint">पुढे जाण्यासाठी कुठेही टिचकी मारा</div>
+          <div class="splash-skip-hint" id="splashSkipHint">पुढे जाण्यासाठी कुठेही टिचकी मारा</div>
         </div>
       </section>
 
@@ -2114,7 +2148,7 @@
         <div class="home-scrim" aria-hidden="true"></div>
         <div class="home-inner">
           <div class="home-top-meta">
-            <span>सह्याद्री परंपरा</span>
+            <span id="homeHeritageLabel">सह्याद्री परंपरा</span>
             <span class="sep" aria-hidden="true">·</span>
             <span class="tabular-nums" id="homeFortProgress">जिंकलेले गड: ०/६</span>
             <button
@@ -2128,7 +2162,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>अ‍ॅप इंस्टॉल</span>
+              <span id="installAppLabel">अ‍ॅप इंस्टॉल</span>
             </button>
           </div>
 
@@ -2147,6 +2181,7 @@
               <svg class="home-title-svg" viewBox="0 0 420 96" role="heading" aria-level="1" aria-label="नवकांकरी">
                 <g filter="url(#goldShadow)">
                   <text
+                    id="homeTitleText"
                     x="210"
                     y="68"
                     text-anchor="middle"
@@ -2160,11 +2195,17 @@
                   >नवकांकरी</text>
                 </g>
               </svg>
-              <p class="home-tagline">महाराष्ट्राचा अस्सल पारंपारिक बुद्धिमत्तेचा खेळ</p>
+              <p class="home-tagline" id="homeTagline">महाराष्ट्राचा अस्सल पारंपारिक बुद्धिमत्तेचा खेळ</p>
+
+              <div class="lang-switch" id="langSwitcher" role="group" aria-label="भाषा निवडा">
+                <button type="button" class="lang-btn active" data-lang="mr">मराठी</button>
+                <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+                <button type="button" class="lang-btn" data-lang="en">English</button>
+              </div>
             </div>
 
-            <!-- 4 Clean Marathi Actions -->
-            <nav class="home-menu" aria-label="खेळ पर्याय">
+            <!-- 4 Clean Localized Actions -->
+            <nav class="home-menu" id="homeMenuNav" aria-label="खेळ पर्याय">
               <!-- 1) गड-किल्ले प्रवास (Levels) -->
               <button id="btnLevels" type="button" class="menu-card menu-card-primary">
                 <span class="menu-icon" aria-hidden="true">
@@ -2176,8 +2217,8 @@
                   </svg>
                 </span>
                 <span class="menu-text">
-                  <span class="menu-title">गड-किल्ले प्रवास</span>
-                  <span class="menu-sub">५ किल्ले · २५ कोडी टप्पे</span>
+                  <span class="menu-title" id="menuLevelsTitle">गड-किल्ले प्रवास</span>
+                  <span class="menu-sub" id="menuLevelsSub">५ किल्ले · २५ कोडी टप्पे</span>
                 </span>
                 <svg class="menu-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
@@ -2196,16 +2237,16 @@
                       </svg>
                     </span>
                     <span class="menu-text">
-                      <span class="menu-title">कॉम्प्युटर विरुद्ध</span>
-                      <span class="menu-sub">काठिण्य पातळी निवडा</span>
+                      <span class="menu-title" id="menuAiTitle">कॉम्प्युटर विरुद्ध</span>
+                      <span class="menu-sub" id="menuAiSub">काठिण्य पातळी निवडा</span>
                     </span>
                   </div>
                   <button id="btnStartAI" type="button" class="ai-start-btn">खेळा</button>
                 </div>
-                <div class="diff-group" role="group" aria-label="कॉम्प्युटर काठिण्य पातळी">
-                  <button type="button" class="diff-btn" data-diff="easy">सोपे</button>
-                  <button type="button" class="diff-btn active" data-diff="medium">मध्यम</button>
-                  <button type="button" class="diff-btn" data-diff="hard">कठीण</button>
+                <div class="diff-group" id="diffGroup" role="group" aria-label="कॉम्प्युटर काठिण्य पातळी">
+                  <button type="button" class="diff-btn" id="diffEasy" data-diff="easy">सोपे</button>
+                  <button type="button" class="diff-btn active" id="diffMedium" data-diff="medium">मध्यम</button>
+                  <button type="button" class="diff-btn" id="diffHard" data-diff="hard">कठीण</button>
                 </div>
               </div>
 
@@ -2220,8 +2261,8 @@
                   </svg>
                 </span>
                 <span class="menu-text">
-                  <span class="menu-title">दोन खेळाडू</span>
-                  <span class="menu-sub">एकाच डिव्हाइसवर खेळा</span>
+                  <span class="menu-title" id="menuPvpTitle">दोन खेळाडू</span>
+                  <span class="menu-sub" id="menuPvpSub">एकाच डिव्हाइसवर खेळा</span>
                 </span>
                 <svg class="menu-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="9 18 15 12 9 6"></polyline>
@@ -2241,7 +2282,7 @@
                     </svg>
                   </span>
                   <span class="menu-text">
-                    <span class="menu-title">थीम निवडा</span>
+                    <span class="menu-title" id="menuThemesTitle">थीम निवडा</span>
                     <span class="menu-sub" id="activeThemeLabel">मराठा गड-किल्ले</span>
                   </span>
                 </button>
@@ -2256,15 +2297,15 @@
                     </svg>
                   </span>
                   <span class="menu-text">
-                    <span class="menu-title">नियम</span>
-                    <span class="menu-sub">खेळाची पद्धत</span>
+                    <span class="menu-title" id="menuRulesTitle">नियम</span>
+                    <span class="menu-sub" id="menuRulesSub">खेळाची पद्धत</span>
                   </span>
                 </button>
               </div>
             </nav>
           </div>
 
-          <p class="home-hint">
+          <p class="home-hint" id="homeHintText">
             सोंगटी ठेवण्यासाठी किंवा सरकवण्यासाठी टिचकी मारा · नऊ सोंगट्यांचा डाव
           </p>
         </div>
@@ -2281,7 +2322,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
-              <span>मुख्य</span>
+              <span id="btnBackHomeLabel">मुख्य</span>
             </button>
             <div class="game-mode-heading">
               <div class="game-mode-title" id="gameModeTitle">कॉम्प्युटर विरुद्ध</div>
@@ -2339,7 +2380,7 @@
                 <path d="M3 7v6h6"></path>
                 <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
               </svg>
-              <span>मागे घ्या</span>
+              <span id="btnUndoLabel">मागे घ्या</span>
             </button>
             <button id="btnHint" type="button" class="action-btn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2354,7 +2395,7 @@
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
               </svg>
-              <span>पुन्हा सुरू</span>
+              <span id="btnRestartLabel">पुन्हा सुरू</span>
             </button>
             <button id="btnRulesInGame" type="button" class="action-btn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2362,7 +2403,7 @@
                 <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                 <line x1="12" y1="17" x2="12.01" y2="17"></line>
               </svg>
-              <span>नियम</span>
+              <span id="btnRulesInGameLabel">नियम</span>
             </button>
           </div>
         </div>
@@ -2426,7 +2467,7 @@
               </svg>
             </button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body" id="rulesBody">
             <div class="rule-item">
               <h3 class="rule-heading">खेळाचे उद्दिष्ट</h3>
               <p class="rule-text">प्रत्येक खेळाडूकडे ९ सोंगट्या असतात. एका सरळ रेषेत ३ सोंगट्या लावून ‘कांकरी’ करा आणि प्रतिस्पर्ध्याची सोंगटी बाद करा. प्रतिस्पर्ध्याकडे फक्त २ सोंगट्या उरल्यास किंवा त्याला चाल नसल्यास तुम्ही जिंकता.</p>
@@ -2493,7 +2534,7 @@
               </svg>
             </button>
           </div>
-          <div class="modal-body">
+          <div class="modal-body" id="iosInstallBody">
             <div class="rule-item">
               <h3 class="rule-heading">१. Share बटणावर टॅप करा</h3>
               <p class="rule-text">Safari ब्राउझरच्या तळाशी असलेले <strong>Share</strong> आयकॉन निवडा.</p>
@@ -2515,11 +2556,15 @@
            CONSTANTS & LOCALIZATION
            =================================================================== */
         const MARATHI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+        let activeLang = "mr";
         const toMr = (n) =>
-          String(n).replace(/[0-9]/g, (d) => MARATHI_DIGITS[Number(d)]);
+          activeLang === "en"
+            ? String(n)
+            : String(n).replace(/[0-9]/g, (d) => MARATHI_DIGITS[Number(d)]);
 
         const STORAGE_KEYS = {
           muted: "navkakri_muted_v1",
+          lang: "navkakri_lang_v1",
           theme: "navkakri_theme_v1",
           unlockedLevel: "navkakri_level_unlocked_v2",
           completedLevels: "navkakri_level_done_v2",
@@ -2527,19 +2572,496 @@
           diff: "navkakri_diff_v1",
         };
 
+        const I18N = {
+          mr: {
+            docTitle: "Navkakri — नवकांकरी",
+            gameTitle: "नवकांकरी",
+            titleFontSizeSplash: 74,
+            titleFontSizeHome: 68,
+            subtitle: "महाराष्ट्राचा अस्सल पारंपारिक बुद्धिमत्तेचा खेळ",
+            loading: "खेळ सुरू होत आहे...",
+            skipHint: "पुढे जाण्यासाठी कुठेही टिचकी मारा",
+            heritage: "सह्याद्री परंपरा",
+            installBtn: "अ‍ॅप इंस्टॉल",
+            homeProgress: (d, tot, s, ms) => `पूर्ण टप्पे: ${toMr(d)}/${toMr(tot)} · तारे: ${toMr(s)}/${toMr(ms)}`,
+            levelsTitle: "गड-किल्ले प्रवास",
+            levelsSub: "५ किल्ले · २५ कोडी टप्पे",
+            aiTitle: "कॉम्प्युटर विरुद्ध",
+            aiSub: "काठिण्य पातळी निवडा",
+            play: "खेळा",
+            diff: { easy: "सोपे", medium: "मध्यम", hard: "कठीण" },
+            pvpTitle: "दोन खेळाडू",
+            pvpSub: "एकाच डिव्हाइसवर खेळा",
+            themesTitle: "थीम निवडा",
+            rulesTitle: "नियम",
+            rulesSub: "खेळाची पद्धत",
+            homeHint: "सोंगटी ठेवण्यासाठी किंवा सरकवण्यासाठी टिचकी मारा · नऊ सोंगट्यांचा डाव",
+            soundOn: "आवाज चालू",
+            soundOff: "आवाज बंद",
+            backHome: "मुख्य",
+            modeAI: "कॉम्प्युटर विरुद्ध",
+            modePvp: "दोन खेळाडू",
+            levelModeTitle: (fortShort, id) => `${fortShort} · टप्पा ${toMr(id)}`,
+            metaLevel: (diffLabel, max) => `${diffLabel} पातळी · कमाल चाली: ${toMr(max)}`,
+            metaPvp: (moveNum) => `चाल ${toMr(moveNum)} · स्थानिक सामना`,
+            metaAI: (moveNum, diffLabel) => `चाल ${toMr(moveNum)} · ${diffLabel} पातळी`,
+            youName: (coin) => `तुम्ही (${coin})`,
+            guardianName: (fortShort) => `${fortShort} रक्षक`,
+            computerName: (diffLabel) => `कॉम्प्युटर (${diffLabel})`,
+            p1Name: (coin) => `खेळाडू १ (${coin})`,
+            p2Name: (coin) => `खेळाडू २ (${coin})`,
+            countsText: (hand, on) => `बाकी: ${toMr(hand)} · पटावर: ${toMr(on)}`,
+            millsTarget: (made, target, rem) => `कांकरी: ${toMr(made)}/${toMr(target)} · बाकी: ${toMr(rem)}`,
+            movesLeft: (rem, max) => `शिल्लक चाली: ${toMr(rem)}/${toMr(max)}`,
+            undo: "मागे घ्या",
+            hintBtn: (n) => `संकेत (${toMr(n)})`,
+            restart: "पुन्हा सुरू",
+            rulesBtn: "नियम",
+            turnOver: "डाव समाप्त झाला",
+            aiCapture: "कांकरी भरली! विरोधक सोंगटी निवडत आहे...",
+            aiThinking: "विरोधक विचार करत आहे...",
+            capturePrompt: "कांकरी भरली! समोरची सोंगटी बाद करा",
+            turnP1: "खेळाडू १ ची पाळी",
+            turnP2: "खेळाडू २ ची पाळी",
+            turnYou: "तुमची पाळी",
+            turnPlace: (who) => `${who}: सोंगटी ठेवा`,
+            turnFly: (who) => `${who}: उडी मारून रिकाम्या बिंदूवर जा`,
+            turnMove: (who) => `${who}: सोंगटी निवडा व सरकवा`,
+            levelsModalTitle: "गड-किल्ले प्रवास",
+            fortCompleted: (d, tot) => `पूर्ण: ${toMr(d)}/${toMr(tot)}`,
+            fortStarsTotal: (s, ms) => `एकूण तारे: ${toMr(s)} / ${toMr(ms)}`,
+            playWord: "खेळा",
+            lockedWord: "बंद",
+            levelWord: "टप्पा",
+            starsWord: "तारे",
+            themesModalTitle: "थीम निवडा",
+            themeToast: (name) => `थीम: ${name}`,
+            rulesModalTitle: "नवकांकरीचे नियम",
+            rulesList: [
+              { heading: "खेळाचे उद्दिष्ट", text: "प्रत्येक खेळाडूकडे ९ सोंगट्या असतात. एका सरळ रेषेत ३ सोंगट्या लावून ‘कांकरी’ करा आणि प्रतिस्पर्ध्याची सोंगटी बाद करा. प्रतिस्पर्ध्याकडे फक्त २ सोंगट्या उरल्यास किंवा त्याला चाल नसल्यास तुम्ही जिंकता." },
+              { heading: "टप्पा १ — सोंगट्या मांडणे", text: "दोन्ही खेळाडू आलटून-पालटून पटावरील कोणत्याही रिकाम्या बिंदूवर आपल्या ९ सोंगट्या ठेवतात." },
+              { heading: "टप्पा २ — सोंगट्या सरकवणे", text: "सर्व ९ सोंगट्या ठेवून झाल्यावर आपली सोंगटी रेषेवरील लगतच्या रिकाम्या जागेवर सरकवावी." },
+              { heading: "टप्पा ३ — उडी मारणे", text: "ज्या खेळाडूकडे फक्त ३ सोंगट्या शिल्लक राहतात, तो पटावरील कोणत्याही रिकाम्या बिंदूवर थेट उडी मारू शकतो." },
+              { heading: "कांकरी व बाद करण्याचा नियम", text: "एका सरळ रेषेत ३ सोंगट्या येताच कांकरी होते व तुम्ही प्रतिस्पर्ध्याची एक सोंगटी बाद करू शकता. आधीच कांकरीत असलेली सोंगटी बाद करता येत नाही — जोपर्यंत प्रतिस्पर्ध्याच्या सर्वच सोंगट्या कांकरीत नाहीत." },
+            ],
+            iosTitle: "iPhone / iPad वर अ‍ॅप जोडा",
+            iosSteps: [
+              { heading: "१. Share बटणावर टॅप करा", html: "Safari ब्राउझरच्या तळाशी असलेले <strong>Share</strong> आयकॉन निवडा." },
+              { heading: "२. होम स्क्रीनवर जोडा", html: "खाली स्क्रोल करून <strong>Add to Home Screen</strong> वर टॅप करा आणि <strong>Add</strong> दाबा." },
+            ],
+            resultFortMap: "किल्ले नकाशा",
+            resultHome: "मुख्य पान",
+            resultLevelStats: (used, max, mills) => `वापरलेल्या चाली: ${toMr(used)}/${toMr(max)} · कांकरी: ${toMr(mills)}`,
+            resultMatchStats: (moves, m1, m2) => `एकूण चाली: ${toMr(moves)} · कांकरी: ${toMr(m1)} / ${toMr(m2)}`,
+            p1Wins: "खेळाडू १ जिंकला!",
+            p2Wins: "खेळाडू २ जिंकला!",
+            pvpWinSub: (coin) => `${coin} सोंगट्यांचा शानदार विजय झाला.`,
+            playAgain: "पुन्हा खेळा",
+            levelComplete: (id) => `टप्पा ${toMr(id)} पूर्ण!`,
+            swarajyaChamp: "स्वराज्य विजेता!",
+            star3Sub: "उत्कृष्ट! सर्वोत्तम चालींत ३ तारे मिळवले.",
+            star2Sub: "छान खेळलात! २ तारे मिळवले.",
+            star1Sub: "टप्पा जिंकला! १ तारा मिळाला.",
+            nextLevel: "पुढचा टप्पा",
+            youWinTitle: "तुम्ही जिंकलात!",
+            youWinSub: "उत्कृष्ट डावपेच! कॉम्प्युटरचा पराभव झाला.",
+            outOfMovesTitle: "चाली संपल्या!",
+            outOfMovesSub: (max) => `दिलेल्या ${toMr(max)} चालींत उद्दिष्ट पूर्ण झाले नाही. पुन्हा प्रयत्न करा.`,
+            tryAgainBtn: "पुन्हा प्रयत्न",
+            tryAgainTitle: "पुन्हा प्रयत्न करा",
+            tryAgainSub: "विरोधकाने बाजी मारली. वेगळी चाल खेळून पुन्हा प्रयत्न करा.",
+            defeatTitle: "पराभव झाला",
+            defeatSub: "पुन्हा प्रयत्न करून नवकांकरीचा डाव जिंका.",
+            flyUnlocked: "उडी मारण्याची संधी! कुठेही जा",
+            cannotCapMill: "कांकरीतली सोंगटी बाद करता येत नाही",
+            captured: "सोंगटी बाद केली!",
+            millCapture: "कांकरी भरली! समोरची सोंगटी बाद करा",
+            noEmptyMoves: "या सोंगटीसाठी रिकामी जागा नाही",
+            moveAdjacent: "फक्त लगतच्या रिकाम्या जागेवर जा",
+            aiMillToast: "कांकरी भरली! विरोधक सोंगटी बाद करणार",
+            noHintsLeft: "या सत्राचे ३ संकेत वापरले आहेत",
+            hintCapture: "ही सोंगटी बाद करा",
+            hintFly: "ही सोंगटी येथे उडी मारा",
+            hintMove: "ही सोंगटी येथे सरकवा",
+            hintPlace: "येथे सोंगटी ठेवणे सर्वोत्तम आहे",
+            aiCapturedYou: "विरोधकाने तुमची सोंगटी बाद केली",
+            appInstalled: "नवकांकरी अ‍ॅप इंस्टॉल झाले!",
+            offlineMode: "ऑफलाइन मोड — गेम ऑफलाइन खेळता येईल",
+          },
+          hi: {
+            docTitle: "नवकांकरी — Navkakri",
+            gameTitle: "नवकांकरी",
+            titleFontSizeSplash: 74,
+            titleFontSizeHome: 68,
+            subtitle: "महाराष्ट्र का पारंपरिक बुद्धि और रणनीति का खेल",
+            loading: "खेल शुरू हो रहा है...",
+            skipHint: "आगे बढ़ने के लिए कहीं भी टैप करें",
+            heritage: "सह्याद्री परंपरा",
+            installBtn: "ऐप इंस्टॉल",
+            homeProgress: (d, tot, s, ms) => `पूर्ण स्तर: ${toMr(d)}/${toMr(tot)} · तारे: ${toMr(s)}/${toMr(ms)}`,
+            levelsTitle: "गढ़-किले अभियान",
+            levelsSub: "५ किले · २५ पहेली स्तर",
+            aiTitle: "कंप्यूटर के विरुद्ध",
+            aiSub: "कठिनाई स्तर चुनें",
+            play: "खेलें",
+            diff: { easy: "आसान", medium: "मध्यम", hard: "कठिन" },
+            pvpTitle: "दो खिलाड़ी",
+            pvpSub: "एक ही डिवाइस पर खेलें",
+            themesTitle: "थीम चुनें",
+            rulesTitle: "नियम",
+            rulesSub: "खेलने का तरीका",
+            homeHint: "गोटी रखने या सरकाने के लिए टैप करें · नौ गोटियों का खेल",
+            soundOn: "आवाज़ चालू",
+            soundOff: "आवाज़ बंद",
+            backHome: "मुख्य",
+            modeAI: "कंप्यूटर के विरुद्ध",
+            modePvp: "दो खिलाड़ी",
+            levelModeTitle: (fortShort, id) => `${fortShort} · स्तर ${toMr(id)}`,
+            metaLevel: (diffLabel, max) => `${diffLabel} स्तर · अधिकतम चालें: ${toMr(max)}`,
+            metaPvp: (moveNum) => `चाल ${toMr(moveNum)} · स्थानीय मैच`,
+            metaAI: (moveNum, diffLabel) => `चाल ${toMr(moveNum)} · ${diffLabel} स्तर`,
+            youName: (coin) => `आप (${coin})`,
+            guardianName: (fortShort) => `${fortShort} रक्षक`,
+            computerName: (diffLabel) => `कंप्यूटर (${diffLabel})`,
+            p1Name: (coin) => `खिलाड़ी १ (${coin})`,
+            p2Name: (coin) => `खिलाड़ी २ (${coin})`,
+            countsText: (hand, on) => `शेष: ${toMr(hand)} · बोर्ड पर: ${toMr(on)}`,
+            millsTarget: (made, target, rem) => `कांकरी: ${toMr(made)}/${toMr(target)} · शेष: ${toMr(rem)}`,
+            movesLeft: (rem, max) => `शेष चालें: ${toMr(rem)}/${toMr(max)}`,
+            undo: "पीछे जाएं",
+            hintBtn: (n) => `संकेत (${toMr(n)})`,
+            restart: "पुनः शुरू",
+            rulesBtn: "नियम",
+            turnOver: "खेल समाप्त हुआ",
+            aiCapture: "कांकरी बनी! प्रतिद्वंद्वी गोटी चुन रहा है...",
+            aiThinking: "प्रतिद्वंद्वी सोच रहा है...",
+            capturePrompt: "कांकरी बनी! सामने की गोटी हटाएं",
+            turnP1: "खिलाड़ी १ की बारी",
+            turnP2: "खिलाड़ी २ की बारी",
+            turnYou: "आपकी बारी",
+            turnPlace: (who) => `${who}: गोटी रखें`,
+            turnFly: (who) => `${who}: उड़कर किसी खाली बिंदु पर जाएं`,
+            turnMove: (who) => `${who}: गोटी चुनें और सरकाएं`,
+            levelsModalTitle: "गढ़-किले अभियान",
+            fortCompleted: (d, tot) => `पूर्ण: ${toMr(d)}/${toMr(tot)}`,
+            fortStarsTotal: (s, ms) => `कुल तारे: ${toMr(s)} / ${toMr(ms)}`,
+            playWord: "खेलें",
+            lockedWord: "बंद",
+            levelWord: "स्तर",
+            starsWord: "तारे",
+            themesModalTitle: "थीम चुनें",
+            themeToast: (name) => `थीम: ${name}`,
+            rulesModalTitle: "नवकांकरी के नियम",
+            rulesList: [
+              { heading: "खेल का उद्देश्य", text: "प्रत्येक खिलाड़ी के पास ९ गोटियाँ होती हैं। सीधी रेखा में ३ गोटियाँ रखकर ‘कांकरी’ (मिल) बनाएं और प्रतिद्वंद्वी की गोटी हटाएं। यदि प्रतिद्वंद्वी के पास केवल २ गोटियाँ बचें या कोई चाल न रहे, तो आप जीतते हैं।" },
+              { heading: "चरण १ — गोटियाँ रखना", text: "दोनों खिलाड़ी बारी-बारी से बोर्ड के किसी भी खाली बिंदु पर अपनी ९ गोटियाँ रखते हैं।" },
+              { heading: "चरण २ — गोटियाँ सरकाना", text: "सभी ९ गोटियाँ रखने के बाद अपनी गोटी को रेखा के साथ खाली स्थान पर सरकाएं।" },
+              { heading: "चरण ३ — उड़ान (छलांग)", text: "जब किसी खिलाड़ी के पास केवल ३ गोटियाँ शेष रहती हैं, तो वह बोर्ड के किसी भी खाली बिंदु पर उड़कर जा सकता है।" },
+              { heading: "कांकरी और गोटी हटाने का नियम", text: "सीधी रेखा में ३ गोटियाँ आते ही कांकरी बनती है और आप प्रतिद्वंद्वी की एक गोटी हटा सकते हैं। पहले से कांकरी में शामिल गोटी नहीं हटाई जा सकती — जब तक प्रतिद्वंद्वी की सभी गोटियाँ कांकरी में न हों।" },
+            ],
+            iosTitle: "iPhone / iPad पर ऐप जोड़ें",
+            iosSteps: [
+              { heading: "१. Share बटन पर टैप करें", html: "Safari ब्राउज़र के नीचे दिए <strong>Share</strong> आइकन पर टैप करें।" },
+              { heading: "२. होम स्क्रीन पर जोड़ें", html: "नीचे स्क्रॉल करके <strong>Add to Home Screen</strong> चुनें और <strong>Add</strong> दबाएं।" },
+            ],
+            resultFortMap: "किले मानचित्र",
+            resultHome: "मुख्य पृष्ठ",
+            resultLevelStats: (used, max, mills) => `चली चालें: ${toMr(used)}/${toMr(max)} · कांकरी: ${toMr(mills)}`,
+            resultMatchStats: (moves, m1, m2) => `कुल चालें: ${toMr(moves)} · कांकरी: ${toMr(m1)} / ${toMr(m2)}`,
+            p1Wins: "खिलाड़ी १ जीता!",
+            p2Wins: "खिलाड़ी २ जीता!",
+            pvpWinSub: (coin) => `${coin} गोटियों की शानदार जीत हुई।`,
+            playAgain: "फिर से खेलें",
+            levelComplete: (id) => `स्तर ${toMr(id)} पूर्ण!`,
+            swarajyaChamp: "स्वराज्य विजेता!",
+            star3Sub: "शानदार! सर्वश्रेष्ठ चालों में ३ तारे प्राप्त किए।",
+            star2Sub: "बहुत बढ़िया! २ तारे प्राप्त किए।",
+            star1Sub: "स्तर जीता! १ तारा मिला।",
+            nextLevel: "अगला स्तर",
+            youWinTitle: "आप जीत गए!",
+            youWinSub: "उत्कृष्ट रणनीति! कंप्यूटर हार गया।",
+            outOfMovesTitle: "चालें समाप्त!",
+            outOfMovesSub: (max) => `दी गई ${toMr(max)} चालों में लक्ष्य पूरा नहीं हुआ। पुनः प्रयास करें।`,
+            tryAgainBtn: "पुनः प्रयास",
+            tryAgainTitle: "पुनः प्रयास करें",
+            tryAgainSub: "प्रतिद्वंद्वी ने बाज़ी मार ली। दूसरी चाल से फिर प्रयास करें।",
+            defeatTitle: "हार हुई",
+            defeatSub: "पुनः प्रयास करके नवकांकरी का मैच जीतें।",
+            flyUnlocked: "उड़ान का अवसर! कहीं भी जाएं",
+            cannotCapMill: "कांकरी की गोटी नहीं हटाई जा सकती",
+            captured: "गोटी हटाई गई!",
+            millCapture: "कांकरी बनी! सामने की गोटी हटाएं",
+            noEmptyMoves: "इस गोटी के लिए कोई खाली स्थान नहीं है",
+            moveAdjacent: "केवल पास के खाली स्थान पर जाएं",
+            aiMillToast: "कांकरी बनी! प्रतिद्वंद्वी गोटी हटाएगा",
+            noHintsLeft: "इस सत्र के ३ संकेत उपयोग हो चुके हैं",
+            hintCapture: "इस गोटी को हटाएं",
+            hintFly: "इस गोटी से यहाँ उड़ान भरें",
+            hintMove: "इस गोटी को यहाँ सरकाएं",
+            hintPlace: "यहाँ गोटी रखना सर्वश्रेष्ठ है",
+            aiCapturedYou: "प्रतिद्वंद्वी ने आपकी गोटी हटाई",
+            appInstalled: "नवकांकरी ऐप इंस्टॉल हो गया!",
+            offlineMode: "ऑफलाइन मोड — खेल ऑफलाइन खेला जा सकता है",
+          },
+          en: {
+            docTitle: "Navkakri — Nine Men's Morris",
+            gameTitle: "NAVKAKRI",
+            titleFontSizeSplash: 62,
+            titleFontSizeHome: 56,
+            subtitle: "Maharashtra's Classic Strategy Board Game",
+            loading: "Starting game...",
+            skipHint: "Tap anywhere to continue",
+            heritage: "Sahyadri Heritage",
+            installBtn: "Install App",
+            homeProgress: (d, tot, s, ms) => `Levels: ${d}/${tot} · Stars: ${s}/${ms}`,
+            levelsTitle: "Fort Campaign",
+            levelsSub: "5 Forts · 25 Puzzle Levels",
+            aiTitle: "vs Computer",
+            aiSub: "Select AI difficulty",
+            play: "Play",
+            diff: { easy: "Easy", medium: "Medium", hard: "Hard" },
+            pvpTitle: "2 Players",
+            pvpSub: "Pass & play on one device",
+            themesTitle: "Themes",
+            rulesTitle: "Rules",
+            rulesSub: "How to play",
+            homeHint: "Tap to place or slide pieces · Nine Men's Morris",
+            soundOn: "Sound On",
+            soundOff: "Muted",
+            backHome: "Home",
+            modeAI: "vs Computer",
+            modePvp: "2 Players",
+            levelModeTitle: (fortShort, id) => `${fortShort} · Level ${id}`,
+            metaLevel: (diffLabel, max) => `${diffLabel} · Max moves: ${max}`,
+            metaPvp: (moveNum) => `Move ${moveNum} · Local Match`,
+            metaAI: (moveNum, diffLabel) => `Move ${moveNum} · ${diffLabel}`,
+            youName: (coin) => `You (${coin})`,
+            guardianName: (fortShort) => `${fortShort} Guard`,
+            computerName: (diffLabel) => `Computer (${diffLabel})`,
+            p1Name: (coin) => `Player 1 (${coin})`,
+            p2Name: (coin) => `Player 2 (${coin})`,
+            countsText: (hand, on) => `Hand: ${hand} · Board: ${on}`,
+            millsTarget: (made, target, rem) => `Mills: ${made}/${target} · Left: ${rem}`,
+            movesLeft: (rem, max) => `Moves left: ${rem}/${max}`,
+            undo: "Undo",
+            hintBtn: (n) => `Hint (${n})`,
+            restart: "Restart",
+            rulesBtn: "Rules",
+            turnOver: "Game Over",
+            aiCapture: "Mill formed! Opponent is picking a piece...",
+            aiThinking: "Opponent is thinking...",
+            capturePrompt: "Mill formed! Remove an opponent piece",
+            turnP1: "Player 1 Turn",
+            turnP2: "Player 2 Turn",
+            turnYou: "Your Turn",
+            turnPlace: (who) => `${who}: Place a piece`,
+            turnFly: (who) => `${who}: Fly to any empty node`,
+            turnMove: (who) => `${who}: Select & slide a piece`,
+            levelsModalTitle: "Fort Campaign",
+            fortCompleted: (d, tot) => `Completed: ${d}/${tot}`,
+            fortStarsTotal: (s, ms) => `Total Stars: ${s} / ${ms}`,
+            playWord: "Play",
+            lockedWord: "Locked",
+            levelWord: "Level",
+            starsWord: "Stars",
+            themesModalTitle: "Select Theme",
+            themeToast: (name) => `Theme: ${name}`,
+            rulesModalTitle: "Rules of Navkakri",
+            rulesList: [
+              { heading: "Objective", text: "Each player has 9 pieces. Align 3 pieces in a straight line to form a 'Mill' and remove an opponent's piece. You win when the opponent has only 2 pieces left or no legal moves." },
+              { heading: "Phase 1 — Placing Pieces", text: "Players take turns placing their 9 pieces on any empty intersection on the board." },
+              { heading: "Phase 2 — Moving Pieces", text: "Once all 9 pieces are placed, slide a piece along a line to an adjacent empty node." },
+              { heading: "Phase 3 — Flying", text: "When a player is down to only 3 pieces, they may jump ('fly') to any empty node on the board." },
+              { heading: "Mills & Capturing", text: "Aligning 3 pieces lets you capture one opponent piece. Pieces already in a mill are protected unless all opponent pieces are in mills." },
+            ],
+            iosTitle: "Install on iPhone / iPad",
+            iosSteps: [
+              { heading: "1. Tap Share", html: "Tap the <strong>Share</strong> icon in the Safari toolbar." },
+              { heading: "2. Add to Home Screen", html: "Scroll down, tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>." },
+            ],
+            resultFortMap: "Fort Map",
+            resultHome: "Home",
+            resultLevelStats: (used, max, mills) => `Moves used: ${used}/${max} · Mills: ${mills}`,
+            resultMatchStats: (moves, m1, m2) => `Total moves: ${moves} · Mills: ${m1} / ${m2}`,
+            p1Wins: "Player 1 Wins!",
+            p2Wins: "Player 2 Wins!",
+            pvpWinSub: (coin) => `${coin} pieces claimed victory!`,
+            playAgain: "Play Again",
+            levelComplete: (id) => `Level ${id} Complete!`,
+            swarajyaChamp: "Swarajya Champion!",
+            star3Sub: "Masterful! Earned 3 stars in par moves.",
+            star2Sub: "Well played! Earned 2 stars.",
+            star1Sub: "Level cleared! Earned 1 star.",
+            nextLevel: "Next Level",
+            youWinTitle: "You Win!",
+            youWinSub: "Brilliant strategy! You defeated the computer.",
+            outOfMovesTitle: "Out of Moves!",
+            outOfMovesSub: (max) => `Goal not completed within ${max} moves. Try again.`,
+            tryAgainBtn: "Retry",
+            tryAgainTitle: "Try Again",
+            tryAgainSub: "The defender outplayed you. Try a different move.",
+            defeatTitle: "Defeat",
+            defeatSub: "Retry and claim victory on the board.",
+            flyUnlocked: "Flying unlocked! Jump to any empty node",
+            cannotCapMill: "Pieces inside a mill are protected",
+            captured: "Piece captured!",
+            millCapture: "Mill formed! Remove an opponent piece",
+            noEmptyMoves: "No empty adjacent node for this piece",
+            moveAdjacent: "Move only to an adjacent empty node",
+            aiMillToast: "Mill formed! Opponent will remove a piece",
+            noHintsLeft: "All 3 hints for this session used",
+            hintCapture: "Remove this piece",
+            hintFly: "Fly this piece here",
+            hintMove: "Slide this piece here",
+            hintPlace: "Best spot to place your piece",
+            aiCapturedYou: "Opponent captured your piece",
+            appInstalled: "Navkakri app installed!",
+            offlineMode: "Offline mode — game works offline",
+          },
+        };
+
+        function tr(key, ...args) {
+          const dict = I18N[activeLang] || I18N.mr;
+          const val = dict[key];
+          return typeof val === "function" ? val(...args) : val;
+        }
+
+        function applyLanguage(lang) {
+          activeLang = I18N[lang] ? lang : "mr";
+          document.documentElement.lang = activeLang;
+          document.title = tr("docTitle");
+          try {
+            localStorage.setItem(STORAGE_KEYS.lang, activeLang);
+          } catch (_) {}
+
+          document.querySelectorAll("#langSwitcher .lang-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.getAttribute("data-lang") === activeLang);
+          });
+
+          const setTxt = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = val;
+          };
+
+          // Splash Screen
+          const splashTitle = document.getElementById("splashTitleText");
+          if (splashTitle) {
+            splashTitle.textContent = tr("gameTitle");
+            splashTitle.setAttribute("font-size", String(tr("titleFontSizeSplash")));
+            splashTitle.setAttribute(
+              "font-family",
+              activeLang === "en"
+                ? 'Cinzel, Georgia, "Times New Roman", serif'
+                : "Noto Serif Devanagari, Kohinoor Devanagari, Nirmala UI, Georgia, serif"
+            );
+            splashTitle.setAttribute("letter-spacing", activeLang === "en" ? "4" : "0");
+          }
+          setTxt("splashSubtitle", tr("subtitle"));
+          setTxt("splashLoadingLabel", tr("loading"));
+          setTxt("splashSkipHint", tr("skipHint"));
+
+          // Home Screen
+          const homeTitle = document.getElementById("homeTitleText");
+          if (homeTitle) {
+            homeTitle.textContent = tr("gameTitle");
+            homeTitle.setAttribute("font-size", String(tr("titleFontSizeHome")));
+            homeTitle.setAttribute(
+              "font-family",
+              activeLang === "en"
+                ? 'Cinzel, Georgia, "Times New Roman", serif'
+                : "Noto Serif Devanagari, Kohinoor Devanagari, Nirmala UI, Georgia, serif"
+            );
+            homeTitle.setAttribute("letter-spacing", activeLang === "en" ? "3" : "0");
+          }
+          setTxt("homeHeritageLabel", tr("heritage"));
+          setTxt("installAppLabel", tr("installBtn"));
+          setTxt("homeTagline", tr("subtitle"));
+          setTxt("menuLevelsTitle", tr("levelsTitle"));
+          setTxt("menuLevelsSub", tr("levelsSub"));
+          setTxt("menuAiTitle", tr("aiTitle"));
+          setTxt("menuAiSub", tr("aiSub"));
+          setTxt("btnStartAI", tr("play"));
+          setTxt("diffEasy", getDiffLabel("easy"));
+          setTxt("diffMedium", getDiffLabel("medium"));
+          setTxt("diffHard", getDiffLabel("hard"));
+          setTxt("menuPvpTitle", tr("pvpTitle"));
+          setTxt("menuPvpSub", tr("pvpSub"));
+          setTxt("menuThemesTitle", tr("themesTitle"));
+          setTxt("menuRulesTitle", tr("rulesTitle"));
+          setTxt("menuRulesSub", tr("rulesSub"));
+          setTxt("homeHintText", tr("homeHint"));
+
+          // Game Screen Chrome
+          setTxt("btnBackHomeLabel", tr("backHome"));
+          setTxt("btnUndoLabel", tr("undo"));
+          setTxt("btnRestartLabel", tr("restart"));
+          setTxt("btnRulesInGameLabel", tr("rulesBtn"));
+
+          // Modals & Rules
+          setTxt("levelsModalTitle", tr("levelsModalTitle"));
+          setTxt("themesModalTitle", tr("themesModalTitle"));
+          setTxt("rulesModalTitle", tr("rulesModalTitle"));
+          const rulesBody = document.getElementById("rulesBody");
+          if (rulesBody) {
+            rulesBody.innerHTML = tr("rulesList")
+              .map(
+                (item) =>
+                  `<div class="rule-item"><h3 class="rule-heading">${item.heading}</h3><p class="rule-text">${item.text}</p></div>`
+              )
+              .join("");
+          }
+
+          setTxt("iosInstallTitle", tr("iosTitle"));
+          const iosInstallBody = document.getElementById("iosInstallBody");
+          if (iosInstallBody) {
+            iosInstallBody.innerHTML = tr("iosSteps")
+              .map(
+                (step) =>
+                  `<div class="rule-item"><h3 class="rule-heading">${step.heading}</h3><p class="rule-text">${step.html}</p></div>`
+              )
+              .join("");
+          }
+
+          // Dynamic views
+          updateSoundUI();
+          updateHomeSummary();
+          const meta = getActiveThemeObj();
+          activeThemeLabel.textContent = getThemeText(meta).name;
+          renderThemesModal();
+          renderLevelsModal();
+
+          if (game) {
+            if (game.mode === "level" && game.levelId !== null) {
+              const lv = getActiveLevel();
+              const fort = getFortText(FORTS[lv.fort]);
+              gameModeTitle.textContent = tr("levelModeTitle", fort.shortName, lv.id);
+            } else if (game.mode === "ai") {
+              gameModeTitle.textContent = tr("modeAI");
+            } else {
+              gameModeTitle.textContent = tr("modePvp");
+            }
+            syncPlayerLabels();
+            renderHUD();
+          }
+        }
+
         const THEMES = [
           {
             id: "basalt",
             name: "मराठा गड-किल्ले",
             desc: "काळा पाषाण · सोनेरी पितळ वि. काळा पाषाण",
+            p1Label: "सोनेरी पितळ",
+            p2Label: "काळा पाषाण",
+            i18n: {
+              hi: { name: "मराठा गढ़-किले", desc: "काला पाषाण · सुनहरा पीतल बनाम काला पत्थर", p1Label: "सुनहरा पीतल", p2Label: "काला पत्थर" },
+              en: { name: "Maratha Forts", desc: "Basalt stone · Golden Brass vs Black Stone", p1Label: "Golden Brass", p2Label: "Black Stone" },
+            },
             bg: "linear-gradient(135deg,#2a2224,#161015)",
             line: "#c49446",
             lineGlow: "rgba(240, 192, 90, 0.32)",
             glowLines: false,
             p1: "#eab334",
             p2: "#252932",
-            p1Label: "सोनेरी पितळ",
-            p2Label: "काळा पाषाण",
             p1Style: {
               stops: ["#fff8c7", "#f7cc54", "#cf8f1b", "#7d4a07"],
               rim: "#ffec99",
@@ -2561,14 +3083,18 @@
             id: "teak",
             name: "राजवाडा सागवानी",
             desc: "सागवानी पट · हस्तिदंती वि. लाल रत्न",
+            p1Label: "हस्तिदंती",
+            p2Label: "लाल रत्न",
+            i18n: {
+              hi: { name: "राजवाड़ा सागवान", desc: "सागवान बोर्ड · हाथीदांत बनाम लाल रत्न", p1Label: "हाथीदांत", p2Label: "लाल रत्न" },
+              en: { name: "Royal Teakwood", desc: "Teakwood · Ivory White vs Crimson Red", p1Label: "Ivory White", p2Label: "Crimson Red" },
+            },
             bg: "linear-gradient(135deg,#8d552b,#532c11)",
             line: "#f5d896",
             lineGlow: "rgba(245, 216, 150, 0.35)",
             glowLines: false,
             p1: "#f5ebd6",
             p2: "#d92638",
-            p1Label: "हस्तिदंती",
-            p2Label: "लाल रत्न",
             p1Style: {
               stops: ["#ffffff", "#f6ebd4", "#d6c19c", "#8f754e"],
               rim: "#fffaf0",
@@ -2590,14 +3116,18 @@
             id: "darbar",
             name: "रात्रीचा दरबार",
             desc: "रात्रीचा दरबार · अंबर वि. चांदी",
+            p1Label: "अंबर",
+            p2Label: "चांदी",
+            i18n: {
+              hi: { name: "रात्रि दरबार", desc: "रात्रि दरबार · अंबर बनाम चाँदी", p1Label: "अंबर", p2Label: "चाँदी" },
+              en: { name: "Night Darbar", desc: "Midnight slate · Amber vs Silver", p1Label: "Amber", p2Label: "Silver" },
+            },
             bg: "linear-gradient(135deg,#162033,#0d1422)",
             line: "#ffd147",
             lineGlow: "rgba(255, 209, 71, 0.75)",
             glowLines: true,
             p1: "#f59e0b",
             p2: "#cbd5e1",
-            p1Label: "अंबर",
-            p2Label: "चांदी",
             p1Style: {
               stops: ["#fff0ad", "#f59e0b", "#b45309", "#632904"],
               rim: "#fde68a",
@@ -2619,14 +3149,18 @@
             id: "rangoli",
             name: "पारंपारिक रांगोळी",
             desc: "गेरू व रांगोळी · हळदी वि. मोरपंखी",
+            p1Label: "हळदी पिवळा",
+            p2Label: "मोरपंखी निळा",
+            i18n: {
+              hi: { name: "पारंपरिक रंगोली", desc: "गेरू व रंगोली · हल्दी बनाम मोरपंखी", p1Label: "हल्दी पीला", p2Label: "मोरपंखी नीला" },
+              en: { name: "Festive Rangoli", desc: "Terracotta · Haldi Yellow vs Peacock Blue", p1Label: "Haldi Yellow", p2Label: "Peacock Blue" },
+            },
             bg: "linear-gradient(135deg,#a83724,#782013)",
             line: "#faf4e8",
             lineGlow: "rgba(250, 244, 232, 0.36)",
             glowLines: false,
             p1: "#facc15",
             p2: "#0284c7",
-            p1Label: "हळदी पिवळा",
-            p2Label: "मोरपंखी निळा",
             p1Style: {
               stops: ["#fff9bd", "#facc15", "#ca8a04", "#784802"],
               rim: "#fef08a",
@@ -2650,13 +3184,57 @@
           return THEMES.find((t) => t.id === activeTheme) || THEMES[0];
         }
 
+        function getThemeText(theme) {
+          if (activeLang !== "mr" && theme.i18n && theme.i18n[activeLang]) {
+            return theme.i18n[activeLang];
+          }
+          return theme;
+        }
+
         const FORTS = [
-          { id: 0, name: "टप्पा १: शिवनेरी किल्ला", shortName: "शिवनेरी", desc: "१ चालीत कांकरी व मांडणी", diff: "easy" },
-          { id: 1, name: "टप्पा २: तोरणा किल्ला", shortName: "तोरणा", desc: "२ चालींत डावपेच व कांकरी", diff: "medium" },
-          { id: 2, name: "टप्पा ३: सिंहगड किल्ला", shortName: "सिंहगड", desc: "दुहेरी कांकरी (२–३ चाली)", diff: "medium" },
-          { id: 3, name: "टप्पा ४: प्रतापगड किल्ला", shortName: "प्रतापगड", desc: "३ सोंगट्यांचा उडी टप्पा", diff: "medium" },
-          { id: 4, name: "टप्पा ५: रायगड किल्ला", shortName: "रायगड", desc: "महायुद्ध व कठीण AI सामना", diff: "hard" },
+          {
+            id: 0, name: "टप्पा १: शिवनेरी किल्ला", shortName: "शिवनेरी", desc: "१ चालीत कांकरी व मांडणी", diff: "easy",
+            i18n: {
+              hi: { name: "चरण १: शिवनेरी किला", shortName: "शिवनेरी", desc: "१ चाल में कांकरी और जमावट" },
+              en: { name: "Fort 1: Shivneri", shortName: "Shivneri", desc: "1-Move Mills & Placing" },
+            },
+          },
+          {
+            id: 1, name: "टप्पा २: तोरणा किल्ला", shortName: "तोरणा", desc: "२ चालींत डावपेच व कांकरी", diff: "medium",
+            i18n: {
+              hi: { name: "चरण २: तोरणा किला", shortName: "तोरणा", desc: "२ चालों में रणनीति और कांकरी" },
+              en: { name: "Fort 2: Torna", shortName: "Torna", desc: "2-Move Forks & Tactical Mills" },
+            },
+          },
+          {
+            id: 2, name: "टप्पा ३: सिंहगड किल्ला", shortName: "सिंहगड", desc: "दुहेरी कांकरी (२–३ चाली)", diff: "medium",
+            i18n: {
+              hi: { name: "चरण ३: सिंहगढ़ किला", shortName: "सिंहगढ़", desc: "दोहरी कांकरी (२–३ चालें)" },
+              en: { name: "Fort 3: Sinhagad", shortName: "Sinhagad", desc: "Double Mill Setups (2–3 Moves)" },
+            },
+          },
+          {
+            id: 3, name: "टप्पा ४: प्रतापगड किल्ला", shortName: "प्रतापगड", desc: "३ सोंगट्यांचा उडी टप्पा", diff: "medium",
+            i18n: {
+              hi: { name: "चरण ४: प्रतापगढ़ किला", shortName: "प्रतापगढ़", desc: "३ गोटियों का उड़ान चरण" },
+              en: { name: "Fort 4: Pratapgad", shortName: "Pratapgad", desc: "3-Piece Flying Puzzles" },
+            },
+          },
+          {
+            id: 4, name: "टप्पा ५: रायगड किल्ला", shortName: "रायगड", desc: "महायुद्ध व कठीण AI सामना", diff: "hard",
+            i18n: {
+              hi: { name: "चरण ५: रायगढ़ किला", shortName: "रायगढ़", desc: "महायुद्ध और कठिन AI मुकाबला" },
+              en: { name: "Fort 5: Raigad", shortName: "Raigad", desc: "Master Endgame & Hard AI Battles" },
+            },
+          },
         ];
+
+        function getFortText(fort) {
+          if (activeLang !== "mr" && fort.i18n && fort.i18n[activeLang]) {
+            return fort.i18n[activeLang];
+          }
+          return fort;
+        }
 
         function makeBoard(p1, p2) {
           const arr = Array(24).fill(0);
@@ -2703,11 +3281,44 @@
           { id: 25, fort: 4, initialBoard: makeBoard([], []), hand1: 9, hand2: 9, parMoves: 30, maxMoves: 45, goal: "win", target: 0, diff: "hard", objective: "उद्दिष्ट: रायगड महायुद्ध — ४५ चालींत जिंका" },
         ];
 
-        const DIFF_LABELS = {
-          easy: "सोपे",
-          medium: "मध्यम",
-          hard: "कठीण",
+        const LEVEL_OBJ_I18N = {
+          1: { hi: "लक्ष्य: १ चाल में कांकरी पूरी करें", en: "Goal: Form a mill in 1 move" },
+          2: { hi: "लक्ष्य: मध्य रेखा में १ चाल में कांकरी बनाएं", en: "Goal: Form a center-line mill in 1 move" },
+          3: { hi: "लक्ष्य: १ चाल में कांकरी पूरी करें", en: "Goal: Form a mill in 1 move" },
+          4: { hi: "लक्ष्य: भीतरी वर्ग में १ चाल में कांकरी बनाएं", en: "Goal: Form an inner-square mill in 1 move" },
+          5: { hi: "लक्ष्य: क्षैतिज रेखा में १ चाल में कांकरी बनाएं", en: "Goal: Form a cross-line mill in 1 move" },
+          6: { hi: "लक्ष्य: २ चालों में दोहरा दांव लगाकर कांकरी बनाएं", en: "Goal: Create a fork & mill in 2 moves" },
+          7: { hi: "लक्ष्य: कोने में २ चालों में दोहरी कांकरी बनाएं", en: "Goal: Form a corner fork mill in 2 moves" },
+          8: { hi: "लक्ष्य: मध्य वर्ग में २ चालों में कांकरी बनाएं", en: "Goal: Form a middle-square mill in 2 moves" },
+          9: { hi: "लक्ष्य: मध्य रेखा में २ चालों में कांकरी बनाएं", en: "Goal: Form a center-line mill in 2 moves" },
+          10: { hi: "लक्ष्य: गोटी सरकाकर २ चालों में कांकरी बनाएं", en: "Goal: Slide a piece to form a mill in 2 moves" },
+          11: { hi: "लक्ष्य: ३ चालों में २ कांकरी पूरी करें", en: "Goal: Form 2 mills within 3 moves" },
+          12: { hi: "लक्ष्य: ३ चालों में २ कांकरी पूरी करें", en: "Goal: Form 2 mills within 3 moves" },
+          13: { hi: "लक्ष्य: ३ चालों में २ कांकरी पूरी करें", en: "Goal: Form 2 mills within 3 moves" },
+          14: { hi: "लक्ष्य: ३ चालों में २ कांकरी पूरी करें", en: "Goal: Form 2 mills within 3 moves" },
+          15: { hi: "लक्ष्य: दोहरे दांव से ३ चालों में २ कांकरी बनाएं", en: "Goal: Form 2 mills via double setup in 3 moves" },
+          16: { hi: "लक्ष्य: उड़ान भरकर १ चाल में कांकरी बनाएं", en: "Goal: Fly a piece to form a mill in 1 move" },
+          17: { hi: "लक्ष्य: उड़ान भरकर १ चाल में कांकरी बनाएं", en: "Goal: Fly a piece to form a mill in 1 move" },
+          18: { hi: "लक्ष्य: उड़ान भरकर २ चालों में मैच जीतें", en: "Goal: Fly to win the match within 2 moves" },
+          19: { hi: "लक्ष्य: उड़ान भरकर २ चालों में मैच जीतें", en: "Goal: Fly to win the match within 2 moves" },
+          20: { hi: "लक्ष्य: ४ चालों में उड़ान से प्रतिद्वंद्वी को हराएं", en: "Goal: Fly to defeat opponent within 4 moves" },
+          21: { hi: "लक्ष्य: १२ चालों में कठिन AI को हराएं", en: "Goal: Defeat Hard AI within 12 moves" },
+          22: { hi: "लक्ष्य: १४ चालों में कठिन AI को हराएं", en: "Goal: Defeat Hard AI within 14 moves" },
+          23: { hi: "लक्ष्य: १६ चालों में कठिन AI को हराएं", en: "Goal: Defeat Hard AI within 16 moves" },
+          24: { hi: "लक्ष्य: २० चालों में कठिन AI को हराएं", en: "Goal: Defeat Hard AI within 20 moves" },
+          25: { hi: "लक्ष्य: रायगढ़ महायुद्ध — ४५ चालों में जीतें", en: "Goal: Raigad Grand Battle — Win within 45 moves" },
         };
+
+        function getLevelObjective(lv) {
+          if (activeLang !== "mr" && LEVEL_OBJ_I18N[lv.id] && LEVEL_OBJ_I18N[lv.id][activeLang]) {
+            return LEVEL_OBJ_I18N[lv.id][activeLang];
+          }
+          return lv.objective;
+        }
+
+        function getDiffLabel(diff) {
+          return tr("diff")[diff] || diff;
+        }
 
         /* ===================================================================
            BOARD GEOMETRY — 24 CANONICAL NODES (500x500 SVG)
@@ -2994,12 +3605,14 @@
 
         function loadPrefs() {
           try {
+            const savedLang = localStorage.getItem(STORAGE_KEYS.lang);
+            if (savedLang && I18N[savedLang]) activeLang = savedLang;
             const legacyMap = { paithani: "darbar", dawn: "rangoli" };
             const rawTheme = localStorage.getItem(STORAGE_KEYS.theme);
             const t = legacyMap[rawTheme] || rawTheme;
             if (THEMES.some((x) => x.id === t)) activeTheme = t;
             const d = localStorage.getItem(STORAGE_KEYS.diff);
-            if (DIFF_LABELS[d]) selectedDiff = d;
+            if (d === "easy" || d === "medium" || d === "hard") selectedDiff = d;
             const u = parseInt(localStorage.getItem(STORAGE_KEYS.unlockedLevel) || "1", 10);
             if (!Number.isNaN(u)) unlockedLevelId = Math.max(1, Math.min(LEVELS.length, u));
             const cl = JSON.parse(localStorage.getItem(STORAGE_KEYS.completedLevels) || "[]");
@@ -3076,23 +3689,23 @@
           soundToggleBtn.setAttribute("aria-pressed", muted ? "true" : "false");
           soundIconOn.style.display = muted ? "none" : "block";
           soundIconOff.style.display = muted ? "block" : "none";
-          soundLabelText.textContent = muted ? "आवाज बंद" : "आवाज चालू";
+          soundLabelText.textContent = muted ? tr("soundOff") : tr("soundOn");
         }
 
         function syncPlayerLabels() {
           if (!game) return;
-          const th = getActiveThemeObj();
+          const th = getThemeText(getActiveThemeObj());
           if (game.mode === "level" && game.levelId !== null) {
             const lv = getActiveLevel();
-            const fort = FORTS[lv.fort];
-            nameP1.textContent = `तुम्ही (${th.p1Label})`;
-            nameP2.textContent = `${fort.shortName} रक्षक`;
+            const fort = getFortText(FORTS[lv.fort]);
+            nameP1.textContent = tr("youName", th.p1Label);
+            nameP2.textContent = tr("guardianName", fort.shortName);
           } else if (game.mode === "ai") {
-            nameP1.textContent = `तुम्ही (${th.p1Label})`;
-            nameP2.textContent = `कॉम्प्युटर (${DIFF_LABELS[game.diff]})`;
+            nameP1.textContent = tr("youName", th.p1Label);
+            nameP2.textContent = tr("computerName", getDiffLabel(game.diff));
           } else {
-            nameP1.textContent = `खेळाडू १ (${th.p1Label})`;
-            nameP2.textContent = `खेळाडू २ (${th.p2Label})`;
+            nameP1.textContent = tr("p1Name", th.p1Label);
+            nameP2.textContent = tr("p2Name", th.p2Label);
           }
         }
 
@@ -3103,7 +3716,7 @@
             localStorage.setItem(STORAGE_KEYS.theme, themeId);
           } catch (_) {}
           const meta = getActiveThemeObj();
-          activeThemeLabel.textContent = meta.name;
+          activeThemeLabel.textContent = getThemeText(meta).name;
           syncPlayerLabels();
           renderThemesModal();
           renderBoard();
@@ -3189,14 +3802,15 @@
 
         function updateHomeSummary() {
           const totalStars = getTotalStars();
-          homeFortProgress.textContent = `पूर्ण टप्पे: ${toMr(completedLevels.length)}/${toMr(LEVELS.length)} · तारे: ${toMr(totalStars)}/${toMr(LEVELS.length * 3)}`;
+          homeFortProgress.textContent = tr("homeProgress", completedLevels.length, LEVELS.length, totalStars, LEVELS.length * 3);
         }
 
         function renderLevelsModal() {
-          fortMapTotal.textContent = `पूर्ण: ${toMr(completedLevels.length)}/${toMr(LEVELS.length)}`;
-          fortMapStars.textContent = `एकूण तारे: ${toMr(getTotalStars())} / ${toMr(LEVELS.length * 3)}`;
+          fortMapTotal.textContent = tr("fortCompleted", completedLevels.length, LEVELS.length);
+          fortMapStars.textContent = tr("fortStarsTotal", getTotalStars(), LEVELS.length * 3);
           levelsGrid.innerHTML = "";
           FORTS.forEach((fort) => {
+            const fortTxt = getFortText(fort);
             const fortLevels = LEVELS.filter((lv) => lv.fort === fort.id);
             const doneCount = fortLevels.filter((lv) => completedLevels.includes(lv.id)).length;
             const anyUnlocked = fortLevels.some((lv) => lv.id <= unlockedLevelId);
@@ -3208,8 +3822,8 @@
             head.className = "fort-section-head";
             head.innerHTML = `
               <div class="fort-section-info">
-                <span class="fort-section-title">${fort.name}</span>
-                <span class="fort-section-sub">${fort.desc}</span>
+                <span class="fort-section-title">${fortTxt.name}</span>
+                <span class="fort-section-sub">${fortTxt.desc}</span>
               </div>
               <span class="fort-section-count tabular-nums">${toMr(doneCount)}/${toMr(fortLevels.length)}</span>
             `;
@@ -3231,11 +3845,11 @@
               btn.disabled = !unlocked;
               btn.setAttribute(
                 "aria-label",
-                `टप्पा ${toMr(lv.id)} — ${done ? `${toMr(stars)} तारे` : unlocked ? "खेळा" : "बंद"}`
+                `${tr("levelWord")} ${toMr(lv.id)} — ${done ? `${toMr(stars)} ${tr("starsWord")}` : unlocked ? tr("playWord") : tr("lockedWord")}`
               );
               const bottomHtml = done
                 ? miniStarsHtml(stars)
-                : `<span class="level-node-state">${unlocked ? "खेळा" : "बंद"}</span>`;
+                : `<span class="level-node-state">${unlocked ? tr("playWord") : tr("lockedWord")}</span>`;
               btn.innerHTML = `<span>${toMr(lv.id)}</span>${bottomHtml}`;
               btn.addEventListener("click", () => {
                 closeModal(levelsModal);
@@ -3251,6 +3865,7 @@
         function renderThemesModal() {
           themesGrid.innerHTML = "";
           THEMES.forEach((theme) => {
+            const themeTxt = getThemeText(theme);
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "theme-card" + (theme.id === activeTheme ? " selected" : "");
@@ -3260,13 +3875,13 @@
                 <span class="theme-dot" style="background:${theme.p1}; border:2px solid #fff8;"></span>
                 <span class="theme-dot" style="background:${theme.p2}; border:2px solid #fff6;"></span>
               </div>
-              <span class="theme-name">${theme.name}</span>
-              <span class="theme-desc">${theme.desc}</span>
+              <span class="theme-name">${themeTxt.name}</span>
+              <span class="theme-desc">${themeTxt.desc}</span>
             `;
             btn.addEventListener("click", () => {
               AudioEngine.woodTap();
               applyTheme(theme.id);
-              showToast(`थीम: ${theme.name}`);
+              showToast(tr("themeToast", getThemeText(theme).name));
             });
             themesGrid.appendChild(btn);
           });
@@ -3427,12 +4042,12 @@
 
           if (mode === "level" && levelId !== null) {
             const lv = getActiveLevel();
-            const fort = FORTS[lv.fort];
-            gameModeTitle.textContent = `${fort.shortName} · टप्पा ${toMr(lv.id)}`;
+            const fort = getFortText(FORTS[lv.fort]);
+            gameModeTitle.textContent = tr("levelModeTitle", fort.shortName, lv.id);
           } else if (mode === "ai") {
-            gameModeTitle.textContent = "कॉम्प्युटर विरुद्ध";
+            gameModeTitle.textContent = tr("modeAI");
           } else {
-            gameModeTitle.textContent = "दोन खेळाडू";
+            gameModeTitle.textContent = tr("modePvp");
           }
           syncPlayerLabels();
 
@@ -3476,7 +4091,7 @@
 
           game.phase = game.hand[next] > 0 ? "place" : "move";
           if (game.phase === "move" && countOnBoard(game.board, next) === 3 && !isAITurn()) {
-            showToast("उडी मारण्याची संधी! कुठेही जा");
+            showToast(tr("flyUnlocked"));
           }
           renderHUD();
           renderBoard();
@@ -3495,7 +4110,7 @@
           renderBoard();
 
           const lv = getActiveLevel();
-          btnResultHome.textContent = lv ? "किल्ले नकाशा" : "मुख्य पान";
+          btnResultHome.textContent = lv ? tr("resultFortMap") : tr("resultHome");
           btnResultHome.onclick = () => {
             closeModal(resultModal);
             cancelPendingAI();
@@ -3508,22 +4123,18 @@
           };
 
           if (lv) {
-            resultStats.textContent = `वापरलेल्या चाली: ${toMr(game.levelMovesUsed)}/${toMr(lv.maxMoves)} · कांकरी: ${toMr(game.millsMade[1])}`;
+            resultStats.textContent = tr("resultLevelStats", game.levelMovesUsed, lv.maxMoves, game.millsMade[1]);
           } else {
-            resultStats.textContent = `एकूण चाली: ${toMr(game.moves)} · कांकरी: ${toMr(game.millsMade[1])} / ${toMr(game.millsMade[2])}`;
+            resultStats.textContent = tr("resultMatchStats", game.moves, game.millsMade[1], game.millsMade[2]);
           }
 
           if (game.mode === "pvp") {
             renderResultStars(null);
             AudioEngine.victoryTune();
-            const th = getActiveThemeObj();
-            resultTitle.textContent =
-              winner === 1 ? "खेळाडू १ जिंकला!" : "खेळाडू २ जिंकला!";
-            resultSub.textContent =
-              winner === 1
-                ? `${th.p1Label} सोंगट्यांचा शानदार विजय झाला.`
-                : `${th.p2Label} सोंगट्यांचा शानदार विजय झाला.`;
-            btnResultNext.textContent = "पुन्हा खेळा";
+            const th = getThemeText(getActiveThemeObj());
+            resultTitle.textContent = winner === 1 ? tr("p1Wins") : tr("p2Wins");
+            resultSub.textContent = tr("pvpWinSub", winner === 1 ? th.p1Label : th.p2Label);
+            btnResultNext.textContent = tr("playAgain");
             btnResultNext.onclick = () => startGame("pvp", selectedDiff, null);
           } else if (winner === 1) {
             AudioEngine.victoryTune();
@@ -3545,14 +4156,14 @@
               updateHomeSummary();
               renderResultStars(earned);
               const hasNext = lv.id < LEVELS.length;
-              resultTitle.textContent = hasNext ? `टप्पा ${toMr(lv.id)} पूर्ण!` : "स्वराज्य विजेता!";
+              resultTitle.textContent = hasNext ? tr("levelComplete", lv.id) : tr("swarajyaChamp");
               resultSub.textContent =
                 earned === 3
-                  ? `उत्कृष्ट! सर्वोत्तम चालींत ३ तारे मिळवले.`
+                  ? tr("star3Sub")
                   : earned === 2
-                    ? `छान खेळलात! २ तारे मिळवले.`
-                    : `टप्पा जिंकला! १ तारा मिळाला.`;
-              btnResultNext.textContent = hasNext ? "पुढचा टप्पा" : "पुन्हा खेळा";
+                    ? tr("star2Sub")
+                    : tr("star1Sub");
+              btnResultNext.textContent = hasNext ? tr("nextLevel") : tr("playAgain");
               btnResultNext.onclick = () => {
                 if (hasNext) {
                   const nextLv = LEVELS.find((x) => x.id === lv.id + 1);
@@ -3563,28 +4174,28 @@
               };
             } else {
               renderResultStars(null);
-              resultTitle.textContent = "तुम्ही जिंकलात!";
-              resultSub.textContent = "उत्कृष्ट डावपेच! कॉम्प्युटरचा पराभव झाला.";
-              btnResultNext.textContent = "पुन्हा खेळा";
+              resultTitle.textContent = tr("youWinTitle");
+              resultSub.textContent = tr("youWinSub");
+              btnResultNext.textContent = tr("playAgain");
               btnResultNext.onclick = () => startGame("ai", game.diff, null);
             }
           } else {
             renderResultStars(null);
             AudioEngine.defeatTune();
             if (lv && reason === "outOfMoves") {
-              resultTitle.textContent = "चाली संपल्या!";
-              resultSub.textContent = `दिलेल्या ${toMr(lv.maxMoves)} चालींत उद्दिष्ट पूर्ण झाले नाही. पुन्हा प्रयत्न करा.`;
-              btnResultNext.textContent = "पुन्हा प्रयत्न";
+              resultTitle.textContent = tr("outOfMovesTitle");
+              resultSub.textContent = tr("outOfMovesSub", lv.maxMoves);
+              btnResultNext.textContent = tr("tryAgainBtn");
               btnResultNext.onclick = () => startGame("level", lv.diff, lv.id);
             } else if (lv) {
-              resultTitle.textContent = "पुन्हा प्रयत्न करा";
-              resultSub.textContent = "विरोधकाने बाजी मारली. वेगळी चाल खेळून पुन्हा प्रयत्न करा.";
-              btnResultNext.textContent = "पुन्हा प्रयत्न";
+              resultTitle.textContent = tr("tryAgainTitle");
+              resultSub.textContent = tr("tryAgainSub");
+              btnResultNext.textContent = tr("tryAgainBtn");
               btnResultNext.onclick = () => startGame("level", lv.diff, lv.id);
             } else {
-              resultTitle.textContent = "पराभव झाला";
-              resultSub.textContent = "पुन्हा प्रयत्न करून नवकांकरीचा डाव जिंका.";
-              btnResultNext.textContent = "पुन्हा प्रयत्न";
+              resultTitle.textContent = tr("defeatTitle");
+              resultSub.textContent = tr("defeatSub");
+              btnResultNext.textContent = tr("tryAgainBtn");
               btnResultNext.onclick = () => startGame(game.mode, game.diff, null);
             }
           }
@@ -3623,7 +4234,7 @@
             const removable = getRemovableNodes(game.board, opp);
             if (!removable.includes(idx)) {
               if (game.board[idx] === opp) {
-                showToast("कांकरीतली सोंगटी बाद करता येत नाही");
+                showToast(tr("cannotCapMill"));
               }
               return;
             }
@@ -3633,7 +4244,7 @@
             game.moves += 1;
             releaseMillHighlight();
             AudioEngine.captureThud();
-            showToast("सोंगटी बाद केली!");
+            showToast(tr("captured"));
             advanceTurnOrEnd();
             return;
           }
@@ -3658,7 +4269,7 @@
                 return;
               }
               game.phase = "capture";
-              showToast("कांकरी भरली! समोरची सोंगटी बाद करा");
+              showToast(tr("millCapture"));
               renderHUD();
               renderBoard();
             } else {
@@ -3673,7 +4284,7 @@
             if (game.board[idx] === p) {
               const dests = getValidDestinations(game, idx);
               if (dests.length === 0) {
-                showToast("या सोंगटीसाठी रिकामी जागा नाही");
+                showToast(tr("noEmptyMoves"));
                 return;
               }
               game.selected = game.selected === idx ? null : idx;
@@ -3685,7 +4296,7 @@
             if (game.board[idx] === 0 && game.selected !== null) {
               const dests = getValidDestinations(game, game.selected);
               if (!dests.includes(idx)) {
-                showToast("फक्त लगतच्या रिकाम्या जागेवर जा");
+                showToast(tr("moveAdjacent"));
                 return;
               }
               const fromIdx = game.selected;
@@ -3715,7 +4326,7 @@
                   return;
                 }
                 game.phase = "capture";
-                showToast("कांकरी भरली! समोरची सोंगटी बाद करा");
+                showToast(tr("millCapture"));
                 renderHUD();
                 renderBoard();
               } else {
@@ -3969,7 +4580,7 @@
               game.moves += 1;
               releaseMillHighlight();
               AudioEngine.captureThud();
-              showToast("विरोधकाने तुमची सोंगटी बाद केली");
+              showToast(tr("aiCapturedYou"));
               advanceTurnOrEnd();
               return;
             }
@@ -4004,7 +4615,7 @@
               game.phase = "capture";
               AudioEngine.bellChime();
               triggerMillFlash(mill);
-              showToast("कांकरी भरली! विरोधक सोंगटी बाद करणार");
+              showToast(tr("aiMillToast"));
               renderHUD();
               renderBoard();
               scheduleAIMove();
@@ -4169,7 +4780,7 @@
           if (!game || game.phase === "over" || isAITurn()) return;
           if (sessionHintsLeft <= 0) {
             AudioEngine.uiClick();
-            showToast("या सत्राचे ३ संकेत वापरले आहेत");
+            showToast(tr("noHintsLeft"));
             return;
           }
           const lv = getActiveLevel();
@@ -4182,7 +4793,7 @@
             sessionHintsLeft -= 1;
             game.hintsUsed += 1;
             hintHighlight = { type: "capture", to: cap };
-            showToast("ही सोंगटी बाद करा");
+            showToast(tr("hintCapture"));
             renderHUD();
             renderBoard();
             return;
@@ -4196,10 +4807,10 @@
             const isFlying = countOnBoard(game.board, game.turn) === 3;
             game.selected = best.from;
             hintHighlight = { type: "move", from: best.from, to: best.to, isFlying };
-            showToast(isFlying ? "ही सोंगटी येथे उडी मारा" : "ही सोंगटी येथे सरकवा");
+            showToast(isFlying ? tr("hintFly") : tr("hintMove"));
           } else {
             hintHighlight = { type: "place", to: best.to };
-            showToast("येथे सोंगटी ठेवणे सर्वोत्तम आहे");
+            showToast(tr("hintPlace"));
           }
           renderHUD();
           renderBoard();
@@ -4267,8 +4878,8 @@
           const p1On = countOnBoard(game.board, 1);
           const p2On = countOnBoard(game.board, 2);
 
-          countsP1.textContent = `बाकी: ${toMr(game.hand[1])} · पटावर: ${toMr(p1On)}`;
-          countsP2.textContent = `बाकी: ${toMr(game.hand[2])} · पटावर: ${toMr(p2On)}`;
+          countsP1.textContent = tr("countsText", game.hand[1], p1On);
+          countsP2.textContent = tr("countsText", game.hand[2], p2On);
 
           panelP1.classList.toggle("active-turn", game.turn === 1 && game.phase !== "over");
           panelP2.classList.toggle("active-turn", game.turn === 2 && game.phase !== "over");
@@ -4276,12 +4887,12 @@
           const lv = getActiveLevel();
           if (lv) {
             levelObjectiveBanner.classList.add("visible");
-            objectiveText.textContent = lv.objective;
+            objectiveText.textContent = getLevelObjective(lv);
             const rem = Math.max(0, lv.maxMoves - game.levelMovesUsed);
             objectiveMoves.textContent =
               lv.goal === "mill" && lv.target > 1
-                ? `कांकरी: ${toMr(game.millsMade[1])}/${toMr(lv.target)} · बाकी: ${toMr(rem)}`
-                : `शिल्लक चाली: ${toMr(rem)}/${toMr(lv.maxMoves)}`;
+                ? tr("millsTarget", game.millsMade[1], lv.target, rem)
+                : tr("movesLeft", rem, lv.maxMoves);
             objectiveMoves.classList.toggle("urgent", rem <= 1 && game.phase !== "over");
           } else {
             levelObjectiveBanner.classList.remove("visible");
@@ -4289,46 +4900,44 @@
 
           const modeMeta =
             lv
-              ? `${DIFF_LABELS[lv.diff]} पातळी · कमाल चाली: ${toMr(lv.maxMoves)}`
+              ? tr("metaLevel", getDiffLabel(lv.diff), lv.maxMoves)
               : game.mode === "pvp"
-                ? `चाल ${toMr(game.moves + 1)} · स्थानिक सामना`
-                : `चाल ${toMr(game.moves + 1)} · ${DIFF_LABELS[game.diff]} पातळी`;
+                ? tr("metaPvp", game.moves + 1)
+                : tr("metaAI", game.moves + 1, getDiffLabel(game.diff));
           gameModeMeta.textContent = modeMeta;
 
           btnUndo.disabled = game.history.length === 0 || isAITurn() || game.phase === "over";
-          hintBtnLabel.textContent = `संकेत (${toMr(sessionHintsLeft)})`;
+          hintBtnLabel.textContent = tr("hintBtn", sessionHintsLeft);
           btnHint.disabled = isAITurn() || game.phase === "over";
 
           turnStatus.classList.remove("capture");
           if (game.phase === "over") {
-            turnStatus.textContent = "डाव समाप्त झाला";
+            turnStatus.textContent = tr("turnOver");
           } else if (isAITurn()) {
             turnStatus.textContent =
-              game.phase === "capture"
-                ? "कांकरी भरली! विरोधक सोंगटी निवडत आहे..."
-                : "विरोधक विचार करत आहे...";
+              game.phase === "capture" ? tr("aiCapture") : tr("aiThinking");
           } else if (game.phase === "capture") {
             turnStatus.classList.add("capture");
-            turnStatus.textContent = "कांकरी भरली! समोरची सोंगटी बाद करा";
+            turnStatus.textContent = tr("capturePrompt");
           } else if (game.phase === "place") {
             const label =
               game.mode === "pvp"
                 ? game.turn === 1
-                  ? "खेळाडू १ ची पाळी"
-                  : "खेळाडू २ ची पाळी"
-                : "तुमची पाळी";
-            turnStatus.textContent = `${label}: सोंगटी ठेवा`;
+                  ? tr("turnP1")
+                  : tr("turnP2")
+                : tr("turnYou");
+            turnStatus.textContent = tr("turnPlace", label);
           } else {
             const flying = countOnBoard(game.board, game.turn) === 3;
             const label =
               game.mode === "pvp"
                 ? game.turn === 1
-                  ? "खेळाडू १ ची पाळी"
-                  : "खेळाडू २ ची पाळी"
-                : "तुमची पाळी";
+                  ? tr("turnP1")
+                  : tr("turnP2")
+                : tr("turnYou");
             turnStatus.textContent = flying
-              ? `${label}: उडी मारून रिकाम्या बिंदूवर जा`
-              : `${label}: सोंगटी निवडा व सरकवा`;
+              ? tr("turnFly", label)
+              : tr("turnMove", label);
           }
         }
 
@@ -4909,6 +5518,15 @@
             });
           });
 
+          // Language selector
+          document.querySelectorAll("#langSwitcher .lang-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const lang = btn.getAttribute("data-lang");
+              AudioEngine.uiClick();
+              applyLanguage(lang);
+            });
+          });
+
           // Home buttons
           document.getElementById("btnLevels").addEventListener("click", () => {
             renderLevelsModal();
@@ -4995,7 +5613,7 @@
           window.addEventListener("appinstalled", () => {
             deferredPrompt = null;
             btnInstall.classList.remove("visible");
-            showToast("नवकांकरी अ‍ॅप इंस्टॉल झाले!");
+            showToast(tr("appInstalled"));
           });
 
           btnInstall.addEventListener("click", async () => {
@@ -5013,7 +5631,7 @@
           });
 
           window.addEventListener("offline", () => {
-            showToast("ऑफलाइन मोड — गेम ऑफलाइन खेळता येईल");
+            showToast(tr("offlineMode"));
           });
 
           refreshInstallBtn();
@@ -5021,9 +5639,8 @@
 
         function init() {
           loadPrefs();
-          updateSoundUI();
+          applyLanguage(activeLang);
           applyTheme(activeTheme);
-          updateHomeSummary();
 
           // Sync difficulty segmented UI
           document.querySelectorAll(".diff-btn").forEach((b) => {
