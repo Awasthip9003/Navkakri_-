@@ -87,6 +87,27 @@ npm run preview
 │   └── assets/aistudio/
 │       ├── image_4fadd26f_6afddfbd.jpg   # App emblem / icon source
 │       ├── image_d55faa73_42eaa4ac.jpg   # Splash screen artwork
-│       └── image_e9aff712_7f885afc.jpg   # Home screen backdrop artwork
+│       ├── image_e9aff712_7f885afc.jpg   # Home screen backdrop artwork
+│       └── IMG-20261207-WA0006_ea7ab5c4.jpg  # Developer portrait
 └── src/                # Minimal Vite entry / PWA registration bridge
 ```
+
+---
+
+## Developer
+
+<table>
+  <tr>
+    <td align="center" width="120">
+      <img src="public/assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg" width="96" height="96" alt="Awasthi Pradeep" style="border-radius: 50%; object-fit: cover;" />
+    </td>
+    <td>
+      <strong>Awasthi Pradeep</strong><br />
+      <sub>Creator &amp; Developer · Navkakri — नवकांकरी</sub><br /><br />
+      <strong>Instagram:</strong> <a href="https://instagram.com/Awasthip1567">@Awasthip1567</a><br />
+      <strong>WhatsApp:</strong> <a href="https://wa.me/919260609003">9260609003</a>
+    </td>
+  </tr>
+</table>
+
+

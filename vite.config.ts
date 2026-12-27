@@ -21,6 +21,7 @@ export default defineConfig(() => {
           'assets/aistudio/image_4fadd26f_6afddfbd.jpg',
           'assets/aistudio/image_d55faa73_42eaa4ac.jpg',
           'assets/aistudio/image_e9aff712_7f885afc.jpg',
+          'assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg',
         ],
         manifest: {
           id: '/',
