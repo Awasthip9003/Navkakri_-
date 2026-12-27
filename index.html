@@ -22,10 +22,10 @@
       content="Offline-first Marathi mobile board game of Navkakri (Nine Men's Morris) set against a Maharashtra Sahyadri fort theme."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/assets/aistudio/image_4fadd26f_6afddfbd.jpg" />
+    <meta property="og:image" content="./assets/aistudio/image_4fadd26f_6afddfbd.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href="/pwa-192x192.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="./pwa-192x192.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <style>
       /* =====================================================================
          THEMES & DESIGN TOKENS (60-30-10 Maharashtra Heritage Palettes)
@@ -2245,7 +2245,7 @@
         aria-label="नवकांकरी स्प्लॅश स्क्रीन — पुढे जाण्यासाठी टिचकी मारा"
       >
         <img
-          src="/assets/aistudio/image_d55faa73_42eaa4ac.jpg"
+          src="./assets/aistudio/image_d55faa73_42eaa4ac.jpg"
           alt=""
           class="splash-bg-img"
           aria-hidden="true"
@@ -2256,7 +2256,7 @@
           <!-- Navkakri Game Logo -->
           <div class="splash-board-emblem board-float" aria-hidden="true">
             <img
-              src="/assets/aistudio/image_4fadd26f_6afddfbd.jpg"
+              src="./assets/aistudio/image_4fadd26f_6afddfbd.jpg"
               alt="नवकांकरी बोधचिन्ह"
               class="logo-img-fill"
               draggable="false"
@@ -2311,7 +2311,7 @@
            ================================================================= -->
       <main id="homeScreen" class="screen home-screen" aria-label="मुख्य पान">
         <img
-          src="/assets/aistudio/image_e9aff712_7f885afc.jpg"
+          src="./assets/aistudio/image_e9aff712_7f885afc.jpg"
           alt=""
           class="home-bg-img"
           aria-hidden="true"
@@ -2343,7 +2343,7 @@
             <div class="home-hero">
               <div class="home-mini-board board-float" aria-hidden="true">
                 <img
-                  src="/assets/aistudio/image_4fadd26f_6afddfbd.jpg"
+                  src="./assets/aistudio/image_4fadd26f_6afddfbd.jpg"
                   alt="नवकांकरी बोधचिन्ह"
                   class="logo-img-fill"
                   draggable="false"
@@ -2483,7 +2483,7 @@
             </p>
             <button id="btnDeveloper" type="button" class="dev-mini-btn" aria-label="डेव्हलपर माहिती">
               <img
-                src="/assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg"
+                src="./assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg"
                 alt="Awasthi Pradeep"
                 class="dev-mini-avatar"
                 draggable="false"
@@ -2753,7 +2753,7 @@
           <div class="modal-body dev-card-body">
             <div class="dev-photo-wrap">
               <img
-                src="/assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg"
+                src="./assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg"
                 alt="Awasthi Pradeep"
                 class="dev-photo"
                 draggable="false"
@@ -5918,7 +5918,38 @@
           refreshInstallBtn();
         }
 
+        function resolveAssetFallbacks() {
+          let switched = false;
+          const switchAllToPublic = () => {
+            if (switched) return;
+            switched = true;
+            document.querySelectorAll("img[src^='./assets/']").forEach((img) => {
+              const cur = img.getAttribute("src");
+              if (cur && !img.dataset.fbApplied) {
+                img.dataset.fbApplied = "1";
+                img.setAttribute("src", cur.replace("./assets/", "./public/assets/"));
+              }
+            });
+            const icon = document.querySelector("link[rel='icon']");
+            if (icon && icon.getAttribute("href") === "./pwa-192x192.png") {
+              icon.setAttribute("href", "./public/pwa-192x192.png");
+            }
+            const appleIcon = document.querySelector("link[rel='apple-touch-icon']");
+            if (appleIcon && appleIcon.getAttribute("href") === "./apple-touch-icon.png") {
+              appleIcon.setAttribute("href", "./public/apple-touch-icon.png");
+            }
+          };
+
+          document.querySelectorAll("img[src^='./assets/']").forEach((img) => {
+            img.addEventListener("error", switchAllToPublic, { once: true });
+            if (img.complete && img.naturalWidth === 0) {
+              switchAllToPublic();
+            }
+          });
+        }
+
         function init() {
+          resolveAssetFallbacks();
           loadPrefs();
           applyLanguage(activeLang);
           applyTheme(activeTheme);

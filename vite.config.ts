@@ -7,6 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,7 +25,7 @@ export default defineConfig(() => {
           'assets/aistudio/IMG-20261207-WA0006_ea7ab5c4.jpg',
         ],
         manifest: {
-          id: '/',
+          id: './',
           name: 'नवकांकरी — Navkakri',
           short_name: 'नवकांकरी',
           description:
@@ -33,24 +34,24 @@ export default defineConfig(() => {
           background_color: '#140f17',
           display: 'standalone',
           orientation: 'portrait',
-          start_url: '/',
-          scope: '/',
+          start_url: './',
+          scope: './',
           lang: 'mr',
           icons: [
             {
-              src: '/pwa-192x192.png',
+              src: './pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-512x512.png',
+              src: './pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: './pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
