@@ -1,0 +1,6 @@
+{
+  "name": "Navkakri — नवकांकरी",
+  "description": "Offline-first Marathi mobile board game of Navkakri (Nine Men's Morris) set against a Maharashtra Sahyadri fort theme, featuring fort campaign levels, AI opponent, 2-player local mode, themes, rules, and synthesized Web Audio sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
